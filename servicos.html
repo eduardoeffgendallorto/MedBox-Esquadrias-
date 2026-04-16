@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços | Medbox Esquadrias</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        /* ========================================== */
+        /* VARIÁVEIS DE CORES                         */
+        /* ========================================== */
+        :root {
+            --azul-marinho-logo: #3b429f; /* Azul escuro da primeira barra da logo */
+            --azul-claro-logo: #82cbf5;   /* Azul claro da segunda barra da logo */
+            --cinza-logo: #e5e7e9;        /* Cinza claro da terceira barra da logo */
+            --texto-logo: #2d2d2d;        /* Cinza quase preto do texto MEDBOX */
+            
+            --azul-escuro: #1A365D;    
+            --azul-primario: #0073e6;  
+            --fundo-claro: #f4f9ff;    
+            --texto-escuro: #334155;   
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            color: var(--texto-escuro); 
+            background-color: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ========================================== */
+        /* ESTILOS EXCLUSIVOS DA NOVA LOGO NA NAVBAR  */
+        /* ========================================== */
+        .marca-medbox {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /* Recriando as barras inclinadas da logo com CSS */
+        .icone-logo {
+            display: flex;
+            gap: 2px;
+            margin-right: 12px;
+            transform: skewY(-15deg); /* Dá a inclinação da logo original */
+        }
+
+        .barra-logo {
+            width: 8px;
+            height: 32px;
+        }
+
+        .barra-1 { background-color: var(--azul-marinho-logo); }
+        .barra-2 { background-color: var(--azul-claro-logo); }
+        .barra-3 { background-color: var(--cinza-logo); }
+
+        .texto-medbox {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 800;
+    font-size: 2.0rem;
+    color: black;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+        .texto-esquadrias {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--azul-marinho-logo);
+            letter-spacing: 2px;
+            margin-left: 5px;
+            text-transform: uppercase;
+        }
+
+        /* ========================================== */
+        /* BOTÃO WHATSAPP E HERO SECTION              */
+        /* ========================================== */
+        .whatsapp-fixo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366; 
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        
+        .whatsapp-fixo:hover { 
+            transform: translateY(-5px); 
+            color: white; 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-video-container {
+            position: relative;
+            height: 80vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 54, 93, 0.4); 
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+        }
+        
+        .btn-contato-menu {
+    background-color: var(--azul-marinho-logo) !important;
+    color: white !important;
+    border-radius: 50px;
+    padding: 8px 25px;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-contato-menu:hover {
+    background-color: var(--azul-escuro) !important;
+    color: white !important;
+}
+    
+        /* Estilo para os Cards de Serviço */
+        .card-portfolio {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            background-color: white;
+        }
+
+        .card-portfolio:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+
+        .img-servico {
+            height: 280px;
+            object-fit: cover;
+            width: 100%;
+            transition: 0.5s;
+        }
+
+        .card-portfolio:hover .img-servico {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-fixo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366; 
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-orcamento {
+            background-color: var(--azul-primario);
+            color: white;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-orcamento:hover {
+            background-color: var(--azul-escuro);
+            color: white;
+        }
+
+        .icone-titulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--fundo-claro); /* Usa o fundo claro que você já tem no :root */
+    color: var(--azul-primario);
+    border-radius: 50%;
+    font-size: 1.4rem;
+}
+        .navbar-rolagem {
+    background-color: rgba(255, 255, 255, 0.85) !important; /* Branco com 85% de opacidade */
+    backdrop-filter: blur(12px); /* Efeito de desfoque (vidro) no fundo */
+    -webkit-backdrop-filter: blur(12px); /* Suporte para navegadores da Apple */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important; /* Sombra bem mais marcante */
+}
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/5527999999999" target="_blank" class="whatsapp-fixo">
+        <i class="bi bi-whatsapp me-2"></i> Orçamento no Zap
+    </a>
+
+<nav id="navbarPrincipal" class="navbar navbar-expand-lg navbar-light bg-white sticky-top" style="transition: all 0.4s ease;">
+    <div id="navbarContainer" class="container py-3" style="transition: padding 0.4s ease;">
+        
+        <a class="marca-medbox" href="index.html">
+            <div class="icone-logo">
+                <div class="barra-logo barra-1"></div>
+                <div class="barra-logo barra-2"></div>
+                <div class="barra-logo barra-3"></div>
+            </div>
+            <div class="d-flex flex-column justify-content-center">
+                <span class="texto-medbox">MEDBOX</span>
+                <span class="texto-esquadrias">Esquadrias</span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-center fw-medium">
+                <li class="nav-item"><a class="nav-link " href="index.html" style="color: var(--texto-escuro);">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="servicos.html" style="color: var(--azul-marinho-logo);">Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="como-trabalhamos.html" style="color: var(--texto-escuro);">Como Trabalhamos</a></li>
+                <li class="nav-item"><a class="nav-link" href="estrutura.html" style="color: var(--texto-escuro);">Nossa Estrutura</a></li>
+                <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+                    <a class="btn fw-bold btn-contato-menu shadow-sm" href="https://wa.me/5527999999999" target="_blank">
+                        Fale Conosco
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    
+    <style>
+        .carousel-fade .carousel-item {
+            transition: opacity 1.5s ease-in-out !important;
+        }
+    </style>
+
+    <section class="container py-5">
+        
+    <div class="row align-items-center justify-content-between g-5">
+        
+        <div class="col-lg-5 text-center text-lg-start mb-5 mb-lg-0">
+            <h6 class="fw-bold text-uppercase mb-3" style="color: var(--azul-claro-logo); letter-spacing: 2px;"
+                data-aos="fade-up">
+                Nosso Portfólio
+            </h6>
+            
+            <h2 class="display-5 fw-bolder mb-4" style="color: var(--azul-escuro); line-height: 1.2;"
+                data-aos="fade-up" data-aos-delay="100">
+                Projetos que Inspiram e Transformam
+            </h2>
+            
+            <p class="lead text-muted mb-4"
+               data-aos="fade-up" data-aos-delay="200">
+                Trabalhamos com uma ampla linha de esquadrias de alumínio, fachadas em pele de vidro e fechamentos de varanda. Deslize para ver alguns dos nossos principais serviços com acabamento impecável e sob medida para a sua obra.
+            </p>
+            
+            <ul class="list-unstyled text-start mx-auto mx-lg-0 text-muted" style="max-width: 400px; font-size: 1.1rem;">
+                <li class="mb-3" data-aos="fade-up" data-aos-delay="300">
+                    <i class="bi bi-check-circle-fill me-2" style="color: var(--azul-claro-logo);"></i> Acabamento Premium
+                </li>
+                <li class="mb-3" data-aos="fade-up" data-aos-delay="400">
+                    <i class="bi bi-check-circle-fill me-2" style="color: var(--azul-claro-logo);"></i> Alta Durabilidade e Segurança
+                </li>
+                <li class="mb-3" data-aos="fade-up" data-aos-delay="500">
+                    <i class="bi bi-check-circle-fill me-2" style="color: var(--azul-claro-logo);"></i> Isolamento Acústico e Térmico
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-lg-5">
+            
+            <div id="carrosselDestaques" class="carousel slide carousel-fade shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel" data-bs-interval="3000"
+                 data-aos="zoom-in-up" data-aos-delay="200" data-aos-duration="1000">
+                
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#carrosselDestaques" data-bs-slide-to="5"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    
+                    <div class="carousel-item active">
+                        <img src="Captura de tela 2026-04-15 142045.png" class="d-block w-100" alt="Serviço 1" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Painel Fixo de Vidro Incolor</h6>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="Captura de tela 2026-04-15 141645.png" class="d-block w-100" alt="Serviço 2" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Box Temperado</h6>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="Captura de tela 2026-04-15 141634.png" class="d-block w-100" alt="Serviço 3" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Fechamento de Varanda</h6>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="Captura de tela 2026-04-15 141611.png" class="d-block w-100" alt="Serviço 4" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Cerca de Alumínio</h6>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="Captura de tela 2026-04-15 141602.png" class="d-block w-100" alt="Serviço 5" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Porta de Vidro e Janelas Temperada</h6>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="Captura de tela 2026-04-15 141524.png" class="d-block w-100" alt="Serviço 6" style="height: 600px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(26, 54, 93, 0.85); border-radius: 8px; padding: 10px;">
+                            <h6 class="fw-bold text-white mb-0">Porta de Vidro Temperada</h6>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carrosselDestaques" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+    
+</section>
+    <section class="py-5" style="background-color: white;">
+        <div class="container py-4">
+           <div class="mb-5 pb-4 border-bottom">
+              <h3 class="fw-bold mb-4 d-flex align-items-center" style="color: var(--azul-marinho-logo);">
+    <span class="icone-titulo shadow-sm me-3"><i class="bi bi-door-open"></i></span> Linha em Alumínio
+</h3>
+                
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 143742.png" alt="Portão de Alumínio" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Portão de Alumínio</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 143749.png" alt="Gaveta de Alumínio" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Portas de Alumínio</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 144933.png" alt="Janela de Alumínio" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Portão em Grades de Alumínio</h5>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+<div class="mb-5 pb-4 border-bottom">
+                <h3 class="fw-bold mb-4 d-flex align-items-center" style="color: var(--azul-marinho-logo);">
+    <span class="icone-titulo shadow-sm me-3"><i class="bi bi-aspect-ratio"></i></span> Espelhos Sob Medida
+</h3>
+                
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145146.png" alt="Espelho para Banheiro" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Espelhos em Formato Circular</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145228.png" alt="Espelho Decorativo para Sala" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Espelhos Lapidado</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145150.png" alt="Espelho com Acabamento Bisotê" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Espelhos Individuais</h5>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+<div class="mb-5 pb-4 border-bottom">
+               <h3 class="fw-bold mb-4 d-flex align-items-center" style="color: var(--azul-marinho-logo);">
+    <span class="icone-titulo shadow-sm me-3"><i class="bi bi-layers"></i></span> Soluções em Vidros
+</h3>
+                
+                <div class="row g-4 justify-content-center">
+                    
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145507.png" alt="Vidro Temperado" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Portas e Janelas (Temperado)</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145459.png" alt="Fechamento de Varanda em Vidro" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Cortina de Vidro (Varandas)</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm servico-card">
+                            <div class="ratio overflow-hidden rounded-top" style="--bs-aspect-ratio: 150%;">
+                                <img src="Captura de tela 2026-04-15 145524.png" alt="Guarda-Corpo de Vidro" style="object-fit: cover; width: 100%; height: 100%;">
+                            </div>
+                            <div class="card-body text-center" style="background-color: var(--fundo-claro);">
+                                <h5 class="card-title fw-bold mb-0" style="color: var(--azul-escuro);">Fechamento de Pia em Vidro Temperado Branco</h5>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+    </section>
+
+    <footer class="text-white py-5" style="background-color: #0d1b2a;">
+    <div class="container">
+        <div class="row g-4">
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="marca-medbox mb-3">
+                    <div class="icone-logo">
+                        <div class="barra-logo barra-1" style="background-color: #ffffff44;"></div>
+                        <div class="barra-logo barra-2" style="background-color: var(--azul-claro-logo);"></div>
+                        <div class="barra-logo barra-3" style="background-color: #fff;"></div>
+                    </div>
+                    <div class="d-flex flex-column justify-content-center">
+                        <span class="texto-medbox text-white" style="font-size: 1.5rem;">MEDBOX</span>
+                        <span class="texto-esquadrias" style="color: var(--azul-claro-logo); font-size: 0.7rem;">ESQUADRIAS</span>
+                    </div>
+                </div>
+                <p class="text-white-50 small pe-lg-5">
+                    Especialistas em esquadrias de alumínio de alto padrão, vidros temperados e espelhos sob medida. Edificando com excelência e compromisso desde a fabricação até a instalação final.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-4 text-uppercase" style="letter-spacing: 1px;">Serviços</h6>
+                <ul class="list-unstyled text-white-50 small">
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Esquadrias de Alumínio</a></li>
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Vidros Temperados</a></li>
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Espelhos Sob Medida</a></li>
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Fechamento de Sacadas</a></li>
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Guarda-corpos</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-4 text-uppercase" style="letter-spacing: 1px;">Navegação</h6>
+                <ul class="list-unstyled text-white-50 small">
+                    <li class="mb-2"><a href="index.html" class="text-decoration-none text-reset">Home</a></li>
+                    <li class="mb-2"><a href="servicos.html" class="text-decoration-none text-reset">Serviços</a></li>
+                    <li class="mb-2"><a href="estrutura.html" class="text-decoration-none text-reset">Nossa Estrutura</a></li>
+                    <li class="mb-2"><a href="#faq" class="text-decoration-none text-reset">Dúvidas Frequentes</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h6 class="fw-bold mb-4 text-uppercase" style="letter-spacing: 1px;">Fale Conosco</h6>
+                <ul class="list-unstyled text-white-50 small">
+                    <li class="d-flex align-items-start mb-3">
+                        <i class="bi bi-geo-alt-fill me-3 text-white"></i>
+                        <span>Localização: Av. Rui Braga Ribeiro, 1443 - Santa Inês, Vila Velha - ES, 29108-041, Brasil</span>
+                    </li>
+                    <li class="d-flex align-items-center mb-3">
+                        <i class="bi bi-telephone-fill me-3 text-white"></i>
+                        <span>(27) 3339-5532</span>
+                    </li>
+                    <li class="d-flex align-items-center mb-3">
+                        <i class="bi bi-envelope-fill me-3 text-white"></i>
+                        <span>contato@medbox.com.br</span>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <i class="bi bi-clock-fill me-3 text-white"></i>
+                        <span>Seg - Sex: 08:00 às 18:00</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start small text-white-50">
+                &copy; 2026 MEDBOX Esquadrias. Todos os direitos reservados.
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-3 mt-md-0 small text-white-50">
+                Feito com excelência para transformar ambientes.
+            </div>
+        </div>
+    </div>
+</footer>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const navbar = document.getElementById('navbarPrincipal');
+        const navContainer = document.getElementById('navbarContainer');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                // Adiciona o Efeito de Vidro e encolhe o menu
+                navbar.classList.add('navbar-rolagem');
+                navContainer.classList.remove('py-3');
+                navContainer.classList.add('py-1');
+            } else {
+                // Remove o Efeito de Vidro e volta ao tamanho normal no topo
+                navbar.classList.remove('navbar-rolagem');
+                navContainer.classList.remove('py-1');
+                navContainer.classList.add('py-3');
+            }
+        });
+    });
+</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  AOS.init({
+    duration: 1000, 
+    once: true,    
+    offset: 100,   
+  });
+</script>
+</body>
+</html>
